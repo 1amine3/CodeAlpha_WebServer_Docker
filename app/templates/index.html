@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dockerized Web Server</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to Dockerized Web Server</h1>
+            <p>This application is running inside a Docker container</p>
+        </header>
+        
+        <main>
+            <section class="info-card">
+                <h2>Container Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Hostname:</strong> {{ container_info.hostname }}
+                    </div>
+                    <div class="info-item">
+                        <strong>Platform:</strong> {{ container_info.platform }}
+                    </div>
+                    <div class="info-item">
+                        <strong>Release:</strong> {{ container_info.release }}
+                    </div>
+                </div>
+            </section>
+            
+            <section class="links">
+                <h2>Quick Links</h2>
+                <div class="button-group">
+                    <a href="/health" class="button">Health Check</a>
+                    <a href="/info" class="button">Container Info</a>
+                </div>
+            </section>
+            
+            <section class="docker-commands">
+                <h2>Common Docker Commands</h2>
+                <div class="command-list">
+                    <div class="command">
+                        <code>docker ps</code>
+                        <span>List running containers</span>
+                    </div>
+                    <div class="command">
+                        <code>docker logs &lt;container_id&gt;</code>
+                        <span>View container logs</span>
+                    </div>
+                    <div class="command">
+                        <code>docker stop &lt;container_id&gt;</code>
+                        <span>Stop a container</span>
+                    </div>
+                    <div class="command">
+                        <code>docker restart &lt;container_id&gt;</code>
+                        <span>Restart a container</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Created for CodeAlpha Internship - Task 4: Web Server using Docker</p>
+        </footer>
+    </div>
+</body>
+</html>

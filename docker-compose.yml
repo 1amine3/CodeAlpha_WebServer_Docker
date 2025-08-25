@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    container_name: codealpha_web_server
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_ENV=production
+
+  monitor:
+    image: docker:stable
+    container_name: container_monitor
+    command: sh -c "while true; do echo '=== Running Containers ==='; docker ps; echo '=== System Resources ==='; docker stats --no-stream; sleep 10; done"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - web
